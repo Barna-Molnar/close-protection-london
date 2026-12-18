@@ -7,28 +7,40 @@ import { SectionId } from "@/hooks/useScrollToSection";
 import { config } from "@/config";
 
 type NavigationProps = {
-    scrollToSection: (section: SectionId) => void;
+    /** Smooth-scroll handler, only available on the home page. Elsewhere links navigate to "/#section". */
+    scrollToSection?: (section: SectionId) => void;
 }
 export default function Navigation(props: NavigationProps) {
     const { scrollToSection } = props;
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     const onNavigationClick = (section: SectionId) => {
-        scrollToSection(section);
         setMobileMenuOpen(false);
+        if (scrollToSection) {
+            scrollToSection(section);
+        } else {
+            window.location.href = section === "home" ? "/" : `/#${section}`;
+        }
     };
 
     return (
         <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border" >
             <div className="max-w-7xl mx-auto px-6" >
                 <div className="flex items-center justify-between h-16">
-                    <Logo variant="full" onClick={() => onNavigationClick("home")} />
+                    <a href="/" aria-label="AB Vip Risk Management home" onClick={(e) => {
+                        if (scrollToSection) {
+                            e.preventDefault();
+                            onNavigationClick("home");
+                        }
+                    }}>
+                        <Logo variant="full" />
+                    </a>
 
                     <div className="hidden md:flex items-center gap-4">
                         {config.navigation.items.map((item) => (
                             <a
                                 key={item.id}
-                                href={`#${item.id}`}
+                                href={`/#${item.id}`}
                                 data-testid={`link-${item.id}`}
                                 className="text-sm font-medium text-foreground nav-hover-modern px-3 py-2 rounded-md"
                                 onClick={(e) => {
@@ -71,7 +83,7 @@ export default function Navigation(props: NavigationProps) {
                         {config.navigation.items.map((item) => (
                             <a
                                 key={item.id}
-                                href={`#${item.id}`}
+                                href={`/#${item.id}`}
                                 onClick={(e) => {
                                     e.preventDefault();
                                     onNavigationClick(item.id as SectionId);

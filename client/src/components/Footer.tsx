@@ -3,7 +3,8 @@ import Logo from "./Logo";
 import { config } from "@/config";
 
 type FooterProps = {
-    scrollToSection: (section: SectionId) => void;
+    /** Smooth-scroll handler, only available on the home page. Elsewhere links navigate to "/#section". */
+    scrollToSection?: (section: SectionId) => void;
 }
 export default function Footer(props: FooterProps) {
     const { scrollToSection } = props;
@@ -14,7 +15,19 @@ export default function Footer(props: FooterProps) {
             <div className="max-w-7xl mx-auto px-6">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
                     <div>
-                        <Logo variant="full" className="mb-4" onClick={() => scrollToSection("home")} />
+                        <a
+                            href="/"
+                            aria-label="AB Vip Risk Management home"
+                            className="inline-block mb-4"
+                            onClick={(e) => {
+                                if (scrollToSection) {
+                                    e.preventDefault();
+                                    scrollToSection("home");
+                                }
+                            }}
+                        >
+                            <Logo variant="full" />
+                        </a>
                         <p className="text-sm text-muted-foreground">
                             {config.footer.description}
                         </p>
@@ -40,10 +53,12 @@ export default function Footer(props: FooterProps) {
                             {config.footer.quickLinks.map((link) => (
                                 <li key={link.id}>
                                     <a
-                                        href={`#${link.id}`}
+                                        href={`/#${link.id}`}
                                         onClick={(e) => {
-                                            e.preventDefault();
-                                            scrollToSection(link.id as SectionId);
+                                            if (scrollToSection) {
+                                                e.preventDefault();
+                                                scrollToSection(link.id as SectionId);
+                                            }
                                         }}
                                         className="text-muted-foreground hover:text-foreground nav-hover-modern pb-1"
                                         data-testid={`link-footer-${link.id}`}
