@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { SITE_URL as BASE_URL } from "@/config/seo";
 
 type SEOProps = {
   title: string;
@@ -7,7 +8,6 @@ type SEOProps = {
   robots?: string;
 };
 
-const BASE_URL = "https://www.abvip.co.uk";
 const DEFAULT_IMAGE = `${BASE_URL}/og-image.jpg`;
 
 function upsertMetaByName(name: string, content: string) {
