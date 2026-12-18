@@ -10,7 +10,7 @@ export default function About(props: AboutProps) {
   return (
     <section id="about" className="py-20 md:py-32 bg-muted/30" ref={sectionRef}>
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center lg:items-stretch">
           <div>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-6">
               {config.about.title}
@@ -50,14 +50,15 @@ export default function About(props: AboutProps) {
             </div>
           </div>
 
-          <div className="relative">
+          {/* On desktop the image fills the full height of the text column (cropped at the sides). */}
+          <div className="relative lg:min-h-full">
             <img
               src={config.about.image}
               alt={config.about.imageAlt}
-              className="rounded-lg shadow-lg w-full h-auto object-cover"
+              className="rounded-lg shadow-lg w-full h-auto object-cover object-[30%_center] lg:absolute lg:inset-0 lg:h-full"
               loading="lazy"
-              width="600"
-              height="400"
+              width="1200"
+              height="800"
             />
           </div>
         </div>

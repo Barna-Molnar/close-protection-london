@@ -1,7 +1,7 @@
 import { SiteConfig } from "./types";
 import { Shield, Lock, UserCheck, Building, Search, Home } from "lucide-react";
 import heroImage from "@assets/stock_images/corporate_security_m_e607b3e0.jpg";
-import aboutImage from "@assets/stock_images/professional_securit_717af2d8.jpg";
+import aboutImage from "@assets/stock_images/about_private_jet_cars.jpg";
 
 
 const navigation = {
@@ -87,7 +87,7 @@ export const config: SiteConfig = {
             clientsServed: "500+"
         },
         image: aboutImage,
-        imageAlt: "Professional security team providing executive protection and close protection services in London"
+        imageAlt: "Two luxury cars parked beside a private jet on an airfield, ready for secure VIP transportation"
     },
 
     services: {
