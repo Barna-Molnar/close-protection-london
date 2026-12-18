@@ -7,7 +7,8 @@ A modern, responsive template for professional service businesses. Fully configu
 - **Fully Configurable** - All content, colors, and branding in one config file
 - **Professional Design** - Clean, trustworthy interface
 - **Responsive Layout** - Works perfectly on desktop, tablet, and mobile
-- **Dark/Light Theme** - Toggle between themes with system preference detection
+- **Single theme** - Racing green, Portland stone and brass; tokens in `client/src/index.css`
+- **Contact form** - Posts JSON to `VITE_FORM_ENDPOINT` if set, otherwise opens a pre-filled email
 - **Direct Contact** - Click-to-call and click-to-email functionality
 - **Modern Stack** - Built with React 18, TypeScript, and Tailwind CSS
 - **Fast Performance** - Static site with optimized loading
@@ -15,11 +16,11 @@ A modern, responsive template for professional service businesses. Fully configu
 ## 🛠️ Tech Stack
 
 - **Frontend**: React 18 + TypeScript
-- **Styling**: Tailwind CSS + shadcn/ui components
+- **Styling**: Tailwind CSS (base) + design CSS in `client/src/index.css`
+- **Fonts**: self-hosted Libre Caslon Display/Text and Hanken Grotesk (`client/public/fonts`)
 - **Build Tool**: Vite
 - **Routing**: Wouter
-- **Icons**: Lucide React
-- **State Management**: React Context + LocalStorage for theme persistence
+- **Images**: responsive WebP + JPG fallback in `client/public/img`
 
 ## 📦 Installation
 
@@ -45,7 +46,6 @@ The development server runs on `http://localhost:3000` with hot module replaceme
 
 All site content is defined in `client/src/config/config.ts`. Edit this file to customize:
 - Business name, tagline, location
-- Colors (automatically applied on load)
 - Navigation items
 - Hero section content
 - Services offered
@@ -64,10 +64,8 @@ SafeGuardLondon/
 │   │   ├── components/  # Reusable UI components
 │   │   ├── config/      # Site configuration (ONE file to edit!)
 │   │   ├── pages/       # Page components
-│   │   ├── hooks/       # Custom React hooks (theme, scroll)
-│   │   └── lib/         # Utility functions
+│   ├── public/          # Fonts, images, favicon, og-image, robots, sitemap
 │   └── index.html
-├── attached_assets/     # Images and assets
 └── config files...      # Tailwind, Vite, etc.
 ```
 

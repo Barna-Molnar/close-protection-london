@@ -1,4 +1,3 @@
-import { Shield } from "lucide-react";
 import LegalPageLayout, { EmailLink, SiteLink, legalLinkClass, type LegalSection } from "@/components/LegalPageLayout";
 import { pageSeo } from "@/config/seo";
 
@@ -219,7 +218,7 @@ const sections: LegalSection[] = [
                             rel="noopener noreferrer"
                             className={`${legalLinkClass} break-all`}
                         >
-                            https://ico.org.uk/make-a-complaint/
+                            ico.org.uk/make-a-complaint
                         </a>
                     </>
                 ),
@@ -291,7 +290,6 @@ export default function PrivacyPolicy() {
     return (
         <LegalPageLayout
             seo={pageSeo.privacy}
-            icon={Shield}
             title="Privacy Policy & Cookie Policy"
             meta={[
                 { label: "Business", value: "AB VIP Risk Management" },

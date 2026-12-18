@@ -1,37 +1,25 @@
 import type { Config } from "tailwindcss";
 
+// Single theme. Tokens mirror the CSS variables in client/src/index.css.
 export default {
-  darkMode: ["class"],
   content: ["./client/index.html", "./client/src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        // Essential colors for your security website
-        background: "hsl(var(--background) / <alpha-value>)",
-        foreground: "hsl(var(--foreground) / <alpha-value>)",
-        border: "hsl(var(--border) / <alpha-value>)",
-        card: {
-          DEFAULT: "hsl(var(--card) / <alpha-value>)",
-          foreground: "hsl(var(--card-foreground) / <alpha-value>)",
-          border: "hsl(var(--card-border) / <alpha-value>)",
-        },
-        primary: {
-          DEFAULT: "hsl(var(--primary) / <alpha-value>)",
-          foreground: "hsl(var(--primary-foreground) / <alpha-value>)",
-        },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary) / <alpha-value>)",
-          foreground: "hsl(var(--secondary-foreground) / <alpha-value>)",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted) / <alpha-value>)",
-          foreground: "hsl(var(--muted-foreground) / <alpha-value>)",
-        },
+        green: { DEFAULT: "var(--green)", 2: "var(--green-2)", line: "var(--green-line)" },
+        stone: { DEFAULT: "var(--stone)", 2: "var(--stone-2)" },
+        white: "var(--white)",
+        ink: "var(--ink)",
+        mist: "var(--mist)",
+        brass: { DEFAULT: "var(--brass)", soft: "var(--brass-soft)" },
       },
       fontFamily: {
-        sans: ["var(--font-sans)"],
+        display: ["Caslon Display", "Georgia", "serif"],
+        serif: ["Caslon Text", "Georgia", "serif"],
+        sans: ["Hanken", "system-ui", "sans-serif"],
       },
+      borderRadius: { none: "0" },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [],
 } satisfies Config;

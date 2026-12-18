@@ -1,68 +1,34 @@
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import ResponsiveImage from "@/components/ResponsiveImage";
 import { config } from "@/config";
 
-type AboutProps = {
-  sectionRef: React.RefObject<HTMLDivElement>;
-}
-export default function About(props: AboutProps) {
-  const { sectionRef } = props;
-  return (
-    <section id="about" className="py-20 md:py-32 bg-muted/30" ref={sectionRef}>
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center lg:items-stretch">
-          <div>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-6">
-              {config.about.title}
-            </h2>
-            <div className="space-y-4 text-base leading-relaxed text-foreground/90">
-              {config.about.paragraphs.map((paragraph, index) => (
-                <p key={index}>
-                  {paragraph}
-                </p>
-              ))}
+export default function About() {
+    const { title, lead, paragraphs, image, credentials, figures } = config.about;
+
+    return (
+        <section className="about" id="about" aria-labelledby="about-title">
+            <div className="img">
+                <ResponsiveImage image={image} sizes="(max-width: 760px) 100vw, 1280px" />
             </div>
-
-            <div className="mt-8 space-y-4">
-              <div>
-                <h3 className="text-sm font-semibold text-muted-foreground mb-3">KEY CREDENTIALS</h3>
-                <div className="flex flex-wrap gap-2">
-                  {config.about.credentials.map((credential, index) => (
-                    <Badge key={index} variant={credential.variant || "secondary"} className="px-3 py-1">
-                      {credential.text}
-                    </Badge>
-                  ))}
+            <div className="txt">
+                <h2 className="h2" id="about-title">{title}</h2>
+                <p className="first">{lead}</p>
+                {paragraphs.map((p) => (
+                    <p key={p}>{p}</p>
+                ))}
+                <ul className="creds" aria-label="Credentials">
+                    {credentials.map((c) => (
+                        <li key={c}>{c}</li>
+                    ))}
+                </ul>
+                <div className="figures">
+                    {figures.map((f) => (
+                        <div key={f.label}>
+                            <strong>{f.value}</strong>
+                            <span>{f.label}</span>
+                        </div>
+                    ))}
                 </div>
-              </div>
-
-              <Card className="p-6 card-hover-modern-light">
-                <div className="flex items-baseline gap-4">
-                  <div>
-                    <div className="text-4xl font-bold text-primary" data-testid="text-years-experience">{config.about.stats.yearsExperience}</div>
-                    <div className="text-sm text-muted-foreground mt-1">Years Experience</div>
-                  </div>
-                  <div className="border-l border-border pl-4">
-                    <div className="text-4xl font-bold text-primary" data-testid="text-clients-protected">{config.about.stats.clientsServed}</div>
-                    <div className="text-sm text-muted-foreground mt-1">Clients Protected</div>
-                  </div>
-                </div>
-              </Card>
             </div>
-          </div>
-
-          {/* On desktop the image fills the full height of the text column (cropped at the sides). */}
-          <div className="relative lg:min-h-full">
-            <img
-              src={config.about.image}
-              alt={config.about.imageAlt}
-              className="rounded-lg shadow-lg w-full h-auto object-cover object-[30%_center] lg:absolute lg:inset-0 lg:h-full"
-              loading="lazy"
-              width="1200"
-              height="800"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+        </section>
+    );
 }

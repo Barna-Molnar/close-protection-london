@@ -1,153 +1,109 @@
-import { LucideIcon } from "lucide-react";
+// Content model for the site. Everything editable lives in config.ts.
+// Colours and fonts are design tokens in index.css / tailwind.config.ts (single theme).
 
-// Color scheme configuration
-export interface ColorScheme {
-  primary: string;
-  primaryForeground: string;
-  secondary: string;
-  secondaryForeground: string;
-  background: {
-    light: string;
-    dark: string;
-  };
-  foreground: {
-    light: string;
-    dark: string;
-  };
-  border: {
-    light: string;
-    dark: string;
-  };
-  card: {
-    light: string;
-    dark: string;
-  };
-  cardForeground: {
-    light: string;
-    dark: string;
-  };
-  cardBorder: {
-    light: string;
-    dark: string;
-  };
-  muted: {
-    light: string;
-    dark: string;
-  };
-  mutedForeground: {
-    light: string;
-    dark: string;
-  };
-}
-
-// Service configuration
-export interface Service {
-  title: string;
-  description: string;
-  icon: LucideIcon;
-  image?: string;
-}
-
-// Contact information
-export interface ContactInfo {
-  phone: string;
-  email: string;
-  location: string;
-  businessHours: {
-    weekdays: string;
-    emergency: string;
-  };
-  emergencyResponse: {
-    title: string;
-    description: string;
-  };
-}
-
-// Business credentials/badges
-export interface Credential {
-  text: string;
-  variant?: "secondary" | "outline" | "default";
-}
-
-// Statistics/metrics
-export interface Stats {
-  yearsExperience: string;
-  clientsServed: string;
-}
-
-// Navigation items
 export interface NavItem {
   id: string;
   label: string;
 }
 
-// Hero section configuration
-export interface HeroConfig {
-  title: string;
-  subtitle: string;
-  ctaButton: string;
-  backgroundImage: string;
-  ariaLabel: string;
+export interface Link {
+  label: string;
+  href: string;
 }
 
-// About section configuration
-export interface AboutConfig {
-  title: string;
-  paragraphs: string[];
-  credentials: Credential[];
-  stats: Stats;
-  image: string;
-  imageAlt: string;
+export interface Figure {
+  value: string;
+  label: string;
 }
 
-// Services section configuration
-export interface ServicesConfig {
-  title: string;
-  subtitle: string;
-  services: Service[];
+/** A responsive image: `srcset` widths are generated files in client/public/img. */
+export interface ResponsiveImage {
+  /** Base path without width/extension, e.g. "/img/jet" → /img/jet-960.webp */
+  base: string;
+  widths: number[];
+  /** Largest width also exported as JPG fallback */
+  width: number;
+  height: number;
+  alt: string;
 }
 
-// Contact section configuration
-export interface ContactConfig {
+export interface Service {
   title: string;
-  subtitle: string;
-  contactInfo: ContactInfo;
-  whyChooseUs: {
-    title: string;
-    items: Array<{
-      title: string;
-      description: string;
-    }>;
-  };
-}
-
-// Footer configuration
-export interface FooterConfig {
   description: string;
-  quickLinks: NavItem[];
-  legalLinks: Array<{
-    label: string;
-    href: string;
-  }>;
-  copyright: string;
+  /** "For …" line under each service */
+  audience: string;
 }
 
-// Main site configuration
+export interface Step {
+  title: string;
+  description: string;
+}
+
 export interface SiteConfig {
   meta: {
     businessName: string;
-    tagline: string;
+    shortName: string;
+    descriptor: string;
     location: string;
-    website?: string;
+    website: string;
   };
-  colors: ColorScheme;
+  contactDetails: {
+    phone: string;
+    phoneHref: string;
+    email: string;
+    location: string;
+  };
   navigation: {
     items: NavItem[];
-    ctaButton?: string;
+    lineLabel: string;
+    mobileCallLabel: string;
   };
-  hero: HeroConfig;
-  about: AboutConfig;
-  services: ServicesConfig;
-  contact: ContactConfig;
-  footer: FooterConfig;
+  hero: {
+    title: string;
+    lede: string;
+    primaryCta: string;
+    secondaryCtaPrefix: string;
+    image: ResponsiveImage;
+    credentials: string[];
+    figures: Figure[];
+  };
+  services: {
+    title: string;
+    intro: string;
+    image: ResponsiveImage;
+    caption: string;
+    items: Service[];
+  };
+  approach: {
+    title: string;
+    intro: string;
+    steps: Step[];
+  };
+  about: {
+    title: string;
+    lead: string;
+    paragraphs: string[];
+    image: ResponsiveImage;
+    credentials: string[];
+    figures: Figure[];
+  };
+  contact: {
+    title: string;
+    intro: string;
+    hotlineLabel: string;
+    details: { label: string; value: string; href?: string }[];
+    form: {
+      title: string;
+      note: string;
+      serviceOptions: string[];
+      submitLabel: string;
+      confidentiality: string;
+      successMessage: string;
+      errorMessage: string;
+    };
+  };
+  footer: {
+    columns: { title: string; links: Link[] }[];
+    legalLinks: Link[];
+  };
 }

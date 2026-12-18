@@ -33,10 +33,14 @@ for (const page of Object.values(pageSeo)) {
     html = replaceOrFail(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}" />`, "og:url");
     html = replaceOrFail(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${title}" />`, "og:title");
     html = replaceOrFail(html, /<meta property="og:description"[\s\S]*?\/>/, `<meta property="og:description" content="${description}" />`, "og:description");
-    html = replaceOrFail(html, /<meta property="twitter:url"[^>]*>/, `<meta property="twitter:url" content="${url}" />`, "twitter:url");
-    html = replaceOrFail(html, /<meta property="twitter:title"[^>]*>/, `<meta property="twitter:title" content="${title}" />`, "twitter:title");
-    html = replaceOrFail(html, /<meta property="twitter:description"[\s\S]*?\/>/, `<meta property="twitter:description" content="${description}" />`, "twitter:description");
-    html = replaceOrFail(html, /<div id="root"><\/div>/, `<div id="root">${render(page.path)}</div>`, "root div");
+    html = replaceOrFail(html, /<meta name="twitter:url"[^>]*>/, `<meta name="twitter:url" content="${url}" />`, "twitter:url");
+    html = replaceOrFail(html, /<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${title}" />`, "twitter:title");
+    html = replaceOrFail(html, /<meta name="twitter:description"[\s\S]*?\/>/, `<meta name="twitter:description" content="${description}" />`, "twitter:description");
+    // Only the homepage has the hero photo; don't make other pages download it.
+    if (page.path !== "/") {
+        html = replaceOrFail(html, /\s*<link rel="preload" as="image"[^>]*data-hero-preload[\s\S]*?\/>/, "", "hero preload");
+    }
+    html = replaceOrFail(html, /<div id="root"><\/div>/, `<div id="root" data-prerendered="${page.path}">${render(page.path)}</div>`, "root div");
 
     const outFile = page.path === "/"
         ? path.join(distDir, "index.html")
@@ -53,5 +57,14 @@ for (const page of Object.values(pageSeo)) {
         console.log(`prerendered ${page.path} -> ${path.relative(root, flatFile)}`);
     }
 }
+
+// Stamp the sitemap with the build date so lastmod reflects the latest deploy.
+const sitemapFile = path.join(distDir, "sitemap.xml");
+const today = new Date().toISOString().slice(0, 10);
+fs.writeFileSync(
+    sitemapFile,
+    fs.readFileSync(sitemapFile, "utf-8").replace(/<lastmod>[^<]*<\/lastmod>/g, `<lastmod>${today}</lastmod>`)
+);
+console.log(`sitemap lastmod -> ${today}`);
 
 fs.rmSync(ssrDir, { recursive: true, force: true });

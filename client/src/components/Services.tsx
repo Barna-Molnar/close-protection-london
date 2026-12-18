@@ -1,43 +1,30 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import ResponsiveImage from "@/components/ResponsiveImage";
 import { config } from "@/config";
 
-type ServicesProps = {
-    sectionRef: React.RefObject<HTMLDivElement>;
-}
+export default function Services() {
+    const { title, intro, image, caption, items } = config.services;
 
-export default function Services(props: ServicesProps) {
-    const { sectionRef } = props;
     return (
-        <section id="services" className="py-20 md:py-32" ref={sectionRef}>
-            <div className="max-w-7xl mx-auto px-6">
-                <div className="text-center mb-16">
-                    <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
-                        {config.services.title}
-                    </h2>
-                    <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                        {config.services.subtitle}
-                    </p>
+        <section className="sec services" id="services" aria-labelledby="services-title">
+            <div className="wrap">
+                <div className="head">
+                    <h2 className="h2" id="services-title">{title}</h2>
+                    <p className="intro">{intro}</p>
                 </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" role="list">
-                    {config.services.services.map((service, index) => {
-                        const IconComponent = service.icon;
-                        return (
-                            <Card key={index} className="card-hover-modern-light" data-testid={`card-service-${index}`} role="listitem">
-                                <CardHeader>
-                                    <div className="mb-4">
-                                        <IconComponent className="w-10 h-10 text-primary icon-hover-modern" strokeWidth={1.5} aria-hidden="true" />
-                                    </div>
-                                    <CardTitle className="text-xl">{service.title}</CardTitle>
-                                </CardHeader>
-                                <CardContent>
-                                    <CardDescription className="text-base leading-relaxed">
-                                        {service.description}
-                                    </CardDescription>
-                                </CardContent>
-                            </Card>
-                        );
-                    })}
+                <div className="svc">
+                    <figure>
+                        <ResponsiveImage image={image} sizes="(max-width: 760px) 100vw, 1200px" />
+                        <figcaption>{caption}</figcaption>
+                    </figure>
+                    <ol>
+                        {items.map((s) => (
+                            <li key={s.title}>
+                                <h3>{s.title}</h3>
+                                <p>{s.description}</p>
+                                <p className="for">{s.audience}</p>
+                            </li>
+                        ))}
+                    </ol>
                 </div>
             </div>
         </section>

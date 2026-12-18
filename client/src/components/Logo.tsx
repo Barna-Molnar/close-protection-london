@@ -1,27 +1,35 @@
-import { Shield } from "lucide-react";
+import { config } from "@/config";
 
-interface LogoProps {
-    variant?: "full" | "compact";
-    className?: string;
-    onClick?: () => void;
+/** The "AB" monogram: double hairline brass square with "AB" in Caslon Display. */
+export function Monogram() {
+    return (
+        <svg viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+            <rect x="1.5" y="1.5" width="41" height="41" fill="none" stroke="#B08D57" strokeWidth="1" />
+            <rect x="5" y="5" width="34" height="34" fill="none" stroke="#B08D57" strokeWidth=".5" opacity=".6" />
+            <text
+                x="22"
+                y="29"
+                textAnchor="middle"
+                fontFamily="Caslon Display, Georgia, serif"
+                fontSize="19"
+                fill="currentColor"
+                letterSpacing="1"
+            >
+                AB
+            </text>
+        </svg>
+    );
 }
 
-export default function Logo({ variant = "full", className = "", onClick }: LogoProps) {
+export default function Logo({ href }: { href: string }) {
+    const { shortName, descriptor } = config.meta;
     return (
-        <div className={`flex items-center gap-2 cursor-pointer ${className}`} onClick={onClick}>
-            <div className="relative w-8 h-8">
-                <Shield className="w-8 h-8 text-primary" strokeWidth={2} />
-                <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-primary leading-none">
-                    AB
-                </span>
-            </div>
-            {variant === "full" && (
-                <div className="flex flex-col">
-                    <span className="text-xl font-bold tracking-tight leading-none text-foreground">
-                        Vip Risk Management
-                    </span>
-                </div>
-            )}
-        </div>
+        <a className="mark" href={href}>
+            <Monogram />
+            <span>
+                <b>{shortName}</b>
+                <small>{descriptor}</small>
+            </span>
+        </a>
     );
 }

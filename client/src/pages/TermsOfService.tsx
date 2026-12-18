@@ -1,4 +1,3 @@
-import { FileText } from "lucide-react";
 import LegalPageLayout, { EmailLink, SiteLink, type LegalSection } from "@/components/LegalPageLayout";
 import { pageSeo } from "@/config/seo";
 
@@ -272,7 +271,6 @@ export default function TermsOfService() {
     return (
         <LegalPageLayout
             seo={pageSeo.terms}
-            icon={FileText}
             title="Terms of Service"
             meta={[
                 { label: "Business", value: "AB VIP Risk Management" },

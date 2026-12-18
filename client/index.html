@@ -1,155 +1,171 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1f2937" />
-
-    <!-- Apply the saved / system theme before first paint to avoid a light-mode flash.
-         Must match the logic in src/hooks/useTheme.ts. -->
-    <script>
-        (function () {
-            try {
-                var saved = localStorage.getItem("theme");
-                var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-                if (dark) document.documentElement.classList.add("dark");
-            } catch (e) { }
-        })();
-    </script>
+    <meta name="theme-color" content="#13271F" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/logo-from-component.png" />
 
-    <!-- Primary Meta Tags -->
-    <title>AB Vip Risk Management - Professional Security Solutions in London</title>
-    <meta name="title" content="AB Vip Risk Management - Professional Security Solutions in London" />
+    <!-- Self-hosted fonts used above the fold (declared in src/index.css) -->
+    <link rel="preload" href="/fonts/libre-caslon-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hanken-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Hero image (LCP). scripts/prerender.mjs removes this from pages without the hero. -->
+    <link rel="preload" as="image" type="image/webp" data-hero-preload
+        imagesrcset="/img/jet-640.webp 640w, /img/jet-960.webp 960w, /img/jet-1200.webp 1200w" imagesizes="100vw"
+        fetchpriority="high" />
+
+    <!-- Primary Meta Tags (defaults for the homepage; must match src/config/seo.ts) -->
+    <title>AB VIP Risk Management | Close Protection &amp; Bodyguards in London</title>
+    <meta name="title" content="AB VIP Risk Management | Close Protection &amp; Bodyguards in London" />
     <meta name="description"
-        content="Elite close protection and asset security services backed by years of experience. Discreet, reliable, and professional protection when you need it most. Based in London, United Kingdom." />
+        content="Discreet close protection and bodyguard services in London. SIA licensed officers for private clients, executives and families, available 24/7, UK and abroad." />
     <meta name="keywords"
-        content="security services London, close protection, executive security, bodyguard services, asset protection, security consulting, SIA licensed, VIP protection, risk management, travel security, event security" />
-    <meta name="author" content="AB Vip Risk Management" />
+        content="close protection London, bodyguard services London, executive protection, VIP protection, SIA licensed, secure transportation, travel security, residential security, event security, asset protection, risk management" />
+    <meta name="author" content="AB VIP Risk Management" />
     <meta name="robots" content="index, follow" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <link rel="canonical" href="https://www.abvip.co.uk" />
+    <link rel="canonical" href="https://www.abvip.co.uk/" />
     <meta name="google-site-verification" content="2OIzttHqBKwK_XR6dD0y7BoBb7XmdL6nFkuskTqO9q4" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.abvip.co.uk" />
-    <meta property="og:title" content="AB Vip Risk Management - Professional Security Solutions in London" />
+    <meta property="og:url" content="https://www.abvip.co.uk/" />
+    <meta property="og:title" content="AB VIP Risk Management | Close Protection &amp; Bodyguards in London" />
     <meta property="og:description"
-        content="Elite close protection and asset security services backed by years of experience. Discreet, reliable, and professional protection when you need it most." />
+        content="Discreet close protection and bodyguard services in London. SIA licensed officers for private clients, executives and families, available 24/7, UK and abroad." />
     <meta property="og:image" content="https://www.abvip.co.uk/og-image.jpg" />
-    <meta property="og:site_name" content="AB Vip Risk Management" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AB VIP Risk Management: close protection, London" />
+    <meta property="og:site_name" content="AB VIP Risk Management" />
     <meta property="og:locale" content="en_GB" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://www.abvip.co.uk" />
-    <meta property="twitter:title" content="AB Vip Risk Management - Professional Security Solutions in London" />
-    <meta property="twitter:description"
-        content="Elite close protection and asset security services backed by years of experience. Discreet, reliable, and professional protection when you need it most." />
-    <meta property="twitter:image" content="https://www.abvip.co.uk/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://www.abvip.co.uk/" />
+    <meta name="twitter:title" content="AB VIP Risk Management | Close Protection &amp; Bodyguards in London" />
+    <meta name="twitter:description"
+        content="Discreet close protection and bodyguard services in London. SIA licensed officers for private clients, executives and families, available 24/7, UK and abroad." />
+    <meta name="twitter:image" content="https://www.abvip.co.uk/og-image.jpg" />
 
     <!-- Structured Data -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
-        "name": "AB Vip Risk Management",
-        "description": "Elite close protection and asset security services backed by years of experience. Discreet, reliable, and professional protection when you need it most.",
-        "url": "https://www.abvip.co.uk",
+        "@id": "https://www.abvip.co.uk/#business",
+        "name": "AB VIP Risk Management",
+        "description": "London close protection firm providing discreet bodyguard, secure transportation, travel, residential, event and asset protection services for private clients, executives and their families.",
+        "url": "https://www.abvip.co.uk/",
+        "logo": "https://www.abvip.co.uk/logo-from-component.png",
+        "image": "https://www.abvip.co.uk/og-image.jpg",
         "telephone": "+44 7787 431 870",
         "email": "info@abvip.co.uk",
         "address": {
             "@type": "PostalAddress",
             "addressLocality": "London",
             "addressRegion": "England",
-            "addressCountry": "United Kingdom"
+            "addressCountry": "GB"
         },
         "geo": {
             "@type": "GeoCoordinates",
             "latitude": "51.5074",
             "longitude": "-0.1278"
         },
-        "openingHours": "Mo-Fr 09:00-18:00",
-        "serviceArea": {
-            "@type": "City",
-            "name": "London"
+        "openingHoursSpecification": [
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                "opens": "09:00",
+                "closes": "18:00"
+            }
+        ],
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "name": "24-hour line",
+            "telephone": "+44 7787 431 870",
+            "email": "info@abvip.co.uk",
+            "areaServed": "GB",
+            "availableLanguage": "en",
+            "hoursAvailable": {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+                "opens": "00:00",
+                "closes": "23:59"
+            }
         },
+        "areaServed": [
+            { "@type": "City", "name": "London" },
+            { "@type": "Country", "name": "United Kingdom" }
+        ],
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
-            "name": "Security Services",
+            "name": "Close protection and security services",
             "itemListElement": [
                 {
                     "@type": "Offer",
                     "itemOffered": {
                         "@type": "Service",
-                        "name": "Bodyguard Services",
-                        "description": "Elite personal protection services for high-profile individuals, executives, and VIPs"
+                        "name": "Close protection",
+                        "description": "Personal protection and bodyguard services planned around your schedule and lifestyle, from a single officer to a full detail."
                     }
                 },
                 {
                     "@type": "Offer",
                     "itemOffered": {
                         "@type": "Service",
-                        "name": "Asset Protection",
-                        "description": "Comprehensive security solutions for valuable assets, property, and business interests"
+                        "name": "Secure transportation",
+                        "description": "Vetted, security-trained protective drivers who move you or your assets with the least possible exposure."
                     }
                 },
                 {
                     "@type": "Offer",
                     "itemOffered": {
                         "@type": "Service",
-                        "name": "Travel Security",
-                        "description": "Specialized protection and risk management for clients who face elevated risk or threat while traveling"
+                        "name": "Travel security",
+                        "description": "Advance planning, route and venue checks and on-the-ground protection when travel raises your level of risk, in the UK or abroad."
                     }
                 },
                 {
                     "@type": "Offer",
                     "itemOffered": {
                         "@type": "Service",
-                        "name": "Event Security & Risk Management",
-                        "description": "Professional security management for corporate events, private functions, and special occasions"
+                        "name": "Residential security",
+                        "description": "Surveillance, access control and on-site protection, so the people at home can carry on as normal."
                     }
                 },
                 {
                     "@type": "Offer",
                     "itemOffered": {
                         "@type": "Service",
-                        "name": "Secure Transportation",
-                        "description": "Safe, discreet and efficient movement for clients or their assets with security trained vetted protective drivers"
+                        "name": "Event security",
+                        "description": "Security planning and management for corporate events, private functions and family occasions."
                     }
                 },
                 {
                     "@type": "Offer",
                     "itemOffered": {
                         "@type": "Service",
-                        "name": "Residential Security",
-                        "description": "Advanced home security solutions including surveillance, access control, and on-site protection services"
+                        "name": "Asset protection",
+                        "description": "Protection for property, valuables and business interests, with surveillance and clear protocols."
                     }
                 }
             ]
         }
     }
     </script>
-
-    <!-- Preconnect for performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <!-- Font loading with display swap for performance -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-        rel="stylesheet">
 </head>
 
 <body>
     <div id="root"></div>
-    <noscript>This website requires JavaScript to display full content. Contact AB Vip Risk Management at
-        info@abvip.co.uk.</noscript>
+    <noscript>AB VIP Risk Management: close protection and bodyguard services in London. Call +44 7787 431 870
+        (24-hour line) or email info@abvip.co.uk.</noscript>
     <script type="module" src="/src/main.tsx"></script>
 </body>
 

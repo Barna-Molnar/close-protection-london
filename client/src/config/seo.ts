@@ -1,6 +1,7 @@
 // Single source of truth for per-page SEO metadata.
 // Used by the <SEO> component at runtime and by scripts/prerender.mjs at build time,
 // so the static HTML Google crawls always matches what the app renders.
+// Keep the home entry in step with the defaults in client/index.html.
 
 export const SITE_URL = "https://www.abvip.co.uk";
 
@@ -13,9 +14,9 @@ export type PageSeo = {
 export const pageSeo = {
     home: {
         path: "/",
-        title: "AB Vip Risk Management - Professional Security Solutions in London",
+        title: "AB VIP Risk Management | Close Protection & Bodyguards in London",
         description:
-            "Elite close protection and asset security services backed by years of experience. Discreet, reliable, and professional protection in London.",
+            "Discreet close protection and bodyguard services in London. SIA licensed officers for private clients, executives and families, available 24/7, UK and abroad.",
     },
     privacy: {
         path: "/privacy-policy",
