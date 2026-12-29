@@ -10,6 +10,8 @@ export default defineConfig(({ isSsrBuild }) => ({
     },
   },
   root: path.resolve(import.meta.dirname, "client"),
+  // .env files live in the project root, next to package.json.
+  envDir: import.meta.dirname,
   build: {
     outDir: path.resolve(import.meta.dirname, "dist"),
     emptyOutDir: true,

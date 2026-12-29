@@ -5,3 +5,10 @@ server/public
 vite.config.ts.*
 *.tar.gz
 dist-ssr
+
+# Local secrets and deploy tool caches
+.env.local
+.env.*.local
+.dev.vars
+.vercel
+.wrangler

@@ -1,0 +1,25 @@
+// Cloudflare Workers config (Workers + static assets). Used by `npx wrangler deploy`
+// and by Workers Builds when the GitHub repo is connected. See FORM-SETUP.md.
+{
+    "$schema": "node_modules/wrangler/config-schema.json",
+    "name": "abvip-website",
+    "main": "worker/index.ts",
+    "compatibility_date": "2026-12-01",
+    "assets": {
+        "directory": "./dist",
+        "binding": "ASSETS",
+        // Unknown URLs get dist/404.html with a real 404 status (good for SEO).
+        "not_found_handling": "404-page",
+        // /privacy-policy serves privacy-policy.html, no trailing slashes.
+        "html_handling": "drop-trailing-slash",
+        // Send /api/* to the Worker before looking for a file.
+        "run_worker_first": ["/api/*"]
+    },
+    // Non-secret settings. RESEND_API_KEY is a secret: set it in the dashboard or with
+    // `npx wrangler secret put RESEND_API_KEY`, never here.
+    "vars": {
+        "CONTACT_TO": "info@abvip.co.uk",
+        "CONTACT_FROM": "AB VIP Website <website@abvip.co.uk>"
+    },
+    "observability": { "enabled": true }
+}

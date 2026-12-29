@@ -8,7 +8,7 @@ A modern, responsive template for professional service businesses. Fully configu
 - **Professional Design** - Clean, trustworthy interface
 - **Responsive Layout** - Works perfectly on desktop, tablet, and mobile
 - **Single theme** - Racing green, Portland stone and brass; tokens in `client/src/index.css`
-- **Contact form** - Posts JSON to `VITE_FORM_ENDPOINT` if set, otherwise opens a pre-filled email
+- **Contact form** - Posts to `/api/contact` (Vercel or Cloudflare function → Resend email). Setup: see `FORM-SETUP.md`
 - **Direct Contact** - Click-to-call and click-to-email functionality
 - **Modern Stack** - Built with React 18, TypeScript, and Tailwind CSS
 - **Fast Performance** - Static site with optimized loading
@@ -145,3 +145,10 @@ All contact details are in `config.ts`. Customize for each customer:
 ## 📄 License
 
 MIT License - see LICENSE file for details.
+
+## 🚀 Deployment
+
+The site deploys to **Vercel** (`vercel.json`) or **Cloudflare Workers** (`wrangler.jsonc`), and also works on Cloudflare Pages.
+Both serve the prerendered pages, a real `404.html`, and the `/api/contact` form function.
+Step-by-step setup, including the email service and the one secret you need (`RESEND_API_KEY`), is in **[FORM-SETUP.md](FORM-SETUP.md)**.
+

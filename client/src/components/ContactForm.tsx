@@ -1,9 +1,11 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { config } from "@/config";
 
-// Where enquiries go. Set VITE_FORM_ENDPOINT at build time (e.g. in .env.production) to a URL
-// that accepts a JSON POST. Without it, the form opens a pre-filled email instead.
-const ENDPOINT: string | undefined = import.meta.env.VITE_FORM_ENDPOINT || undefined;
+// Where enquiries go: the /api/contact function (Vercel: api/contact.ts, Cloudflare: worker/index.ts
+// or functions/api/contact.ts; see FORM-SETUP.md). To post somewhere else, set VITE_FORM_ENDPOINT at
+// build time. Set it to "mailto" to skip the function and open a pre-filled email instead.
+const configured = import.meta.env.VITE_FORM_ENDPOINT as string | undefined;
+const ENDPOINT: string | undefined = configured === "mailto" ? undefined : configured || "/api/contact";
 
 type Values = { name: string; contact: string; service: string; when: string; message: string; company: string };
 type Errors = Partial<Record<"name" | "contact", string>>;
@@ -93,7 +95,7 @@ export default function ContactForm() {
                     service: values.service,
                     when: values.when.trim(),
                     message: values.message.trim(),
-                    _subject: "Call back request from abvip.co.uk",
+                    company: values.company, // honeypot, also checked on the server
                 }),
             });
             if (!res.ok) throw new Error(`HTTP ${res.status}`);

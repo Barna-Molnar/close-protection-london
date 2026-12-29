@@ -58,6 +58,22 @@ for (const page of Object.values(pageSeo)) {
     }
 }
 
+// 404 page: Vercel and Cloudflare serve dist/404.html with a real 404 status for unknown URLs
+// (without it, Cloudflare treats the site as a single-page app and returns the homepage with 200).
+{
+    const title = "Page not found | AB VIP Risk Management";
+    let html = template;
+    html = replaceOrFail(html, /<title>[\s\S]*?<\/title>/, `<title>${title}</title>`, "<title>");
+    html = replaceOrFail(html, /<meta name="title"[^>]*>/, `<meta name="title" content="${title}" />`, "meta title");
+    html = replaceOrFail(html, /<meta name="robots"[^>]*>/, `<meta name="robots" content="noindex, follow" />`, "robots");
+    html = html.replace(/\s*<meta name="googlebot"[^>]*>/, "");
+    html = replaceOrFail(html, /\s*<link rel="canonical"[^>]*>/, "", "canonical");
+    html = replaceOrFail(html, /\s*<link rel="preload" as="image"[^>]*data-hero-preload[\s\S]*?\/>/, "", "hero preload");
+    html = replaceOrFail(html, /<div id="root"><\/div>/, `<div id="root" data-prerendered="404">${render("/404")}</div>`, "root div");
+    fs.writeFileSync(path.join(distDir, "404.html"), html);
+    console.log("prerendered 404 -> dist/404.html");
+}
+
 // Stamp the sitemap with the build date so lastmod reflects the latest deploy.
 const sitemapFile = path.join(distDir, "sitemap.xml");
 const today = new Date().toISOString().slice(0, 10);
