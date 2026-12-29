@@ -1,6 +1,6 @@
 // Cloudflare Worker (Workers + static assets): serves dist/ and handles POST /api/contact.
 // Configured by wrangler.jsonc. Settings: see FORM-SETUP.md.
-import { handleContact, type ContactEnv } from "../server/contact";
+import { handleContact, type ContactEnv } from "../server/contact.js";
 
 interface Env extends ContactEnv {
     ASSETS: { fetch(request: Request): Promise<Response> };

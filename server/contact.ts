@@ -133,7 +133,7 @@ export async function handleContact(request: Request, env: ContactEnv): Promise<
 
     const parsed = parse(body);
     if (parsed.ok === "spam") return json(200, { ok: true }); // look successful to bots
-    if (!parsed.ok) return json(422, { ok: false, error: parsed.error });
+    if (parsed.ok === false) return json(422, { ok: false, error: parsed.error });
 
     if (!env.RESEND_API_KEY) {
         console.error("contact: RESEND_API_KEY is not set");
